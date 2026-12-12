@@ -1,16 +1,43 @@
-# feldstudie_app
+# Field Study App – heart rate during online meetings
 
-A new Flutter project.
+A Flutter app for a research field study on **stress and workload in online meetings**. Participants wear a **Polar heart-rate chest strap**. The app finds their upcoming online meetings in the phone calendar, reminds them to put on the strap, records heart-rate data during the meeting and asks a short workload questionnaire afterwards.
 
-## Getting Started
+Built during my job as a student research assistant.
 
-This project is a starting point for a Flutter application.
+## What it does
 
-A few resources to get you started if this is your first Flutter project:
+- **Setup:** participant ID, choice of the calendars to scan and the link to the online survey
+- **Meeting detection:** scans the selected calendars for upcoming online meetings and lists them
+- **Reminders:** local notifications before each meeting ("put on the chest strap"); tapping the notification opens the recording screen directly. Follow-up reminders after a meeting has ended
+- **Recording:** connects to a Polar chest strap via Bluetooth, warns when the strap battery is low, and records heart-rate data in a session that keeps running in the background (foreground service)
+- **Questionnaire:** NASA-TLX workload questionnaire right after the meeting
+- **Online survey:** opens a SoSci Survey link and passes the participant ID, so app data and survey answers can be matched
+- **Help screens** for participants, e.g. when their calendar is missing from the list
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Study flow
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+calendar scan ──► reminder before meeting ──► record heart rate (Polar)
+                                                     │
+                                                     ▼
+                         online survey ◄── NASA-TLX after meeting
+```
+
+## Tech
+
+Flutter / Dart · [polar](https://pub.dev/packages/polar) (Polar SDK) · device_calendar · flutter_local_notifications · flutter_foreground_task · shared_preferences · url_launcher
+
+## Run it
+
+You need Flutter, a phone and a Polar chest strap (e.g. Polar H10).
+
+```bash
+git clone https://github.com/Radin-Hosseini/field-study-app.git
+cd field-study-app
+flutter pub get
+flutter run
+```
+
+On iOS, set your own Apple development team in Xcode. The survey link in the app is a placeholder and can be changed in the setup screen.
+
+The app is in German, because the study participants were German-speaking.
